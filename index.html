@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official website for AMUPS Valluvambram. Find school profile, facilities, staff details, and online admission enquiry form.">
+    <title>AMUPS Valluvambram | Modern Primary Education</title>
+    
+    <style>
+        /* --- CUSTOM THEME: SUNRISE & SLATE --- */
+        :root {
+            --nav-bg: #1E3F66;        /* Slate Blue (Navigation Bar) */
+            --header-bg: #003366;     /* Deep Navy Blue (Header/Banner, Admissions BG) */
+            --light-bg: #f8f8f8;      /* Very Light Gray (Alternating Sections) */
+            --dark-text: #2c2c2c;     /* Near Black Text */
+            --accent-gold: #FFD700;   /* Classic Gold (Accent color, Links hover, Buttons, Headings) */
+            --footer-bg: #1c1c1c;     /* Dark Footer Background */
+            --footer-text: #cccccc;   
+        }
+
+        /* Base Styles */
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: white; color: var(--dark-text); }
+        h1, h2 { color: var(--header-bg); text-align: center; margin-bottom: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 60px 0; border-bottom: 1px solid #eee; }
+        .section:nth-child(even) { background-color: var(--light-bg); }
+
+        /* Header (Banner) */
+        .header { background-color: var(--header-bg); color: white; padding: 40px 0; text-align: center; }
+        .header-content { display: flex; align-items: center; justify-content: center; max-width: 900px; margin: 0 auto; }
+        .logo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-right: 20px; border: 3px solid var(--accent-gold); }
+        .header-text h1 { color: white; margin: 0; font-size: 2.5em; }
+        .header-text p { margin: 5px 0 0; font-size: 1.1em; opacity: 0.9; }
+
+        /* Navigation Bar */
+        .nav-bar { background-color: var(--nav-bg); padding: 15px 5%; text-align: center; }
+        .nav-bar a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 600; 
+            margin: 0 15px; 
+            padding: 5px 0; 
+            transition: color 0.3s, border-bottom 0.3s; 
+            display: inline-block; 
+        }
+        .nav-bar a:hover { color: var(--accent-gold); border-bottom: 2px solid var(--accent-gold); }
+        
+        /* General Content Layout */
+        .content-block { text-align: center; line-height: 1.6; padding: 0 10%; }
+        .content-block h3 { color: var(--accent-gold); } /* Changed to accent color */
+
+        /* Gallery Styles (FIXED for Responsive Grid) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .gallery-thumbnail {
+            width: 100%;
+            height: 280px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .gallery-thumbnail:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9); }
+        .lightbox-content { margin: auto; display: block; width: 80%; max-width: 700px; margin-top: 50px; }
+        .close { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; transition: 0.3s; }
+        .close:hover, .close:focus { color: #bbb; text-decoration: none; cursor: pointer; }
+
+        /* Staff Section Grid */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .staff-member img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold); /* Used accent color for border */
+            margin-bottom: 10px;
+        }
+        .staff-member h4 { margin: 5px 0 0; color: var(--dark-text); }
+        .staff-member p { color: #666; font-size: 0.9em; }
+
+
+        /* Form Section */
+        #admissions { background-color: var(--header-bg); color: white; }
+        #admissions h2, #admissions p { color: white; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 20px auto; }
+        .form-grid input, .form-grid textarea { width: 100%; padding: 12px; margin-top: 5px; border: none; border-radius: 4px; box-sizing: border-box; background-color: #3f6890; /* Slightly lighter shade of navy for input fields */ color: white; }
+        .form-grid textarea { grid-column: span 2; resize: vertical; }
+        .form-grid label { text-align: left; display: block; font-weight: bold; }
+        .full-width { grid-column: span 2; }
+        .submit-btn { background-color: var(--accent-gold); color: var(--header-bg); padding: 15px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1.1em; font-weight: bold; transition: background-color 0.3s; margin-top: 10px; }
+        .submit-btn:hover { background-color: #e8c500; } /* Darker gold on hover */
+
+        /* Footer */
+        .footer { background-color: var(--footer-bg); color: var(--footer-text); text-align: center; padding: 20px 0; font-size: 0.9em; }
+
+        /* --- MOBILE NAVIGATION FIX --- */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; }
+            .logo { margin-bottom: 15px; margin-right: 0; }
+
+            .nav-bar a {
+                width: 100%;
+                display: block;
+                padding: 10px 0;
+                text-align: center;
+                margin: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr; /* Stack form inputs on mobile */
+            }
+            .form-grid > div {
+                grid-column: span 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-content container">
+            <img src="./logo.jpg" alt="AMUPS Valluvambram Logo" class="logo">
+            <div class="header-text">
+                <h1>AMUPS Valluvambram</h1>
+                <p>Empowering Futures, Inspiring Excellence.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="container">
+            <a href="#about">About</a>
+            <a href="#headmaster">Headmaster's Message</a>
+            <a href="#staff">Our Staff</a>
+            <a href="#events">Our Events</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#admissions">Admissions</a>
+        </div>
+    </div>
+
+    <div class="section" id="about">
+        <div class="container">
+            <h2>About AMUPS Valluvambram</h2>
+            <div class="content-block">
+                <p>This is the placeholder for the school's mission, vision, and detailed history. This section will introduce the school to prospective parents and students, highlighting its values, academic excellence, and community spirit.</p>
+                <p>Focus areas include innovative teaching methods, commitment to holistic development, and a nurturing environment for all primary students.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="headmaster">
+        <div class="container">
+            <h2>Headmaster's Message</h2>
+            <div class="content-block">
+                <h3>Welcome to Our Family</h3>
+                <p>A message from the Headmaster or Principal welcoming students and parents, outlining the school's educational philosophy, and inspiring confidence in the school community.</p>
+                <p>We are dedicated to fostering curiosity, resilience, and compassion in every child, preparing them not just for the next grade, but for life.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="staff">
+        <div class="container">
+            <h2>Our Dedicated Staff</h2>
+            <div class="staff-grid">
+                
+                <div class="staff-member">
+                    <img src="./staff_placeholder.png" alt="Teacher Name" loading="lazy">
+                    <h4>Ms. Priya Menon</h4>
+                    <p>Head of Academics</p>
+                </div>
+                
+                <div class="staff-member">
+                    <img src="./staff_placeholder.png" alt="Teacher Name" loading="lazy">
+                    <h4>Mr. Basil Thomas</h4>
+                    <p>Senior Teacher / Sports In-Charge</p>
+                </div>
+                
+                <div class="staff-member">
+                    <img src="./staff_placeholder.png" alt="Teacher Name" loading="lazy">
+                    <h4>Ms. Asha Krishnan</h4>
+                    <p>Primary Grade Specialist</p>
+                </div>
+                
+                <div class="staff-member">
+                    <img src="./staff_placeholder.png" alt="Teacher Name" loading="lazy">
+                    <h4>Mr. Faizal Khan</h4>
+                    <p>Science & Technology</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section" id="events">
+        <div class="container">
+            <h2>Our Events</h2>
+            <div class="content-block">
+                <p>This section is for news and updates about recent and upcoming school events, such as Annual Day, Sports Meets, and PTA meetings.</p>
+                <h3 style="color: var(--accent-gold);">Upcoming: Annual Sports Day - Dec 15th!</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="gallery">
+        <div class="container">
+            <h2>Photo Gallery</h2>
+            <div class="gallery-grid">
+                <a href="javascript:void(0)" onclick="openLightbox('./OIP.jpg')">
+                    <img src="./OIP.jpg" alt="School Building View" class="gallery-thumbnail">
+                </a>
+                
+                <a href="javascript:void(0)" onclick="openLightbox('./photo.jpg')">
+                    <img src="./photo.jpg" alt="New School Photo" class="gallery-thumbnail">
+                </a>
+                
+                <a href="javascript:void(0)" onclick="openLightbox('./first.jpg')">
+                    <img src="./first.jpg" alt="School event new photo" class="gallery-thumbnail">
+                </a>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="admissions">
+        <div class="container">
+            <h2>Student Admissions Enquiry</h2>
+            <p>Please fill out the form below to submit a formal admission request.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-grid">
+                    <div>
+                        <label for="student_name">Student's Full Name</label>
+                        <input type="text" id="student_name" name="student_name" required>
+                    </div>
+                    <div>
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div>
+                        <label for="mother_name">Mother's Name</label>
+                        <input type="text" id="mother_name" name="mother_name" required>
+                    </div>
+                    <div>
+                        <label for="contact_phone">Contact Phone</label>
+                        <input type="tel" id="contact_phone" name="contact_phone" required>
+                    </div>
+                    <div class="full-width">
+                        <label for="town">Place / Nearest Town</label>
+                        <input type="text" id="town" name="town">
+                    </div>
+                    <div class="full-width">
+                        <label for="address">Permanent Address</label>
+                        <textarea id="address" name="address" rows="4" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">SUBMIT ADMISSION REQUEST</button>
+            </form>
+            <p style="font-size: 0.9em; margin-top: 20px;">*Note: This is an enquiry form only. Admission is subject to review and availability.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            &copy; 2025 AMUPS Valluvambram. | Designed by LASIN
+        </div>
+    </div>
+    
+    <div id="myLightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script>
+        function openLightbox(imgSrc) {
+            document.getElementById('myLightbox').style.display = "block";
+            document.getElementById('lightbox-img').src = imgSrc;
+        }
+
+        function closeLightbox() {
+            document.getElementById('myLightbox').style.display = "none";
+        }
+    </script>
+</body>
+</html>
